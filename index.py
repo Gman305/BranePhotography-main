@@ -6,6 +6,8 @@ os.environ.setdefault(
     "BranePhotography.settings"
 )
 
+os.environ.setdefault("DJANGO_ALLOW_ASYNC_UNSAFE", "1")
+
 from django.core.wsgi import get_wsgi_application
 from workers import wsgi
 
