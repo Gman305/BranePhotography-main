@@ -1,0 +1,42 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "branephotography",
+	"main": "src/worker.py",
+	// Set this to the date you deploy
+	"compatibility_date": "2026-12-08",
+	"compatibility_flags": [
+		"python_workers"
+	],
+	// Static files: run `python manage.py collectstatic` into ./public before
+	// deploying. Leave run_worker_first off so /static/ (admin CSS) is served
+	// from the asset store and everything else falls through to Django.
+	"assets": {
+		"directory": "./public",
+		"binding": "ASSETS"
+	},
+      "vars": {
+    "DJANGO_DEBUG": "1",
+    "DJANGO_ALLOWED_HOSTS": "branephr.com,www.branephr.com,branephotography.brane-phr.workers.dev",
+    "DJANGO_CSRF_TRUSTED_ORIGINS": "https://branephr.com,https://www.branephr.com,https://branephotography.brane-phr.workers.dev"
+  },
+	// Media uploads (Carousel.image, Images.image) go here.
+	"r2_buckets": [
+		{
+			"binding": "MEDIA_BUCKET",
+			"bucket_name": "branephr-media"
+		}
+	],
+	"observability": {
+		"enabled": true
+	},
+	// Create the database first, then paste its id and uncomment:
+	//   npx wrangler d1 create branephr-db
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "branephr-prod",
+			"database_id": "97e19368-a837-4958-8c9c-bf94db1ac867",
+			"remote": true
+		}
+	]
+}

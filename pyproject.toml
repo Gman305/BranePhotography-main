@@ -1,0 +1,20 @@
+[project]
+name = "branephotography"
+version = "0.1.0"
+description = "BranePhotography Django app on Cloudflare Workers"
+requires-python = ">=3.13"
+dependencies = [
+    "django",
+    # ImageField validation and any image processing. Pillow ships with the
+    # Workers Python runtime, so this is supported.
+    "pillow",
+    # D1 / Durable Objects database backends for the Django ORM.
+    "django-cf",
+    "tzdata",
+]
+
+[dependency-groups]
+dev = [
+    "workers-py",
+    "workers-runtime-sdk",
+]
